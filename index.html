@@ -8,6 +8,23 @@
   </head>
   <body>
     <h1>Tic Tac Toe</h1>
+    <div class="players">
+      <div class="player">
+	<p class="playerLabel">Player1 - X</p>
+	<p id="player1Name">Player name 1</p>
+	<p class="playerWonLabel" id="player1GamesWon">GAMES WON:</p>
+      </div>
+      <div class="player">
+	<p class="playerLabel">Player2 - O</p>
+	<p id="player2Name">Player name 2</p>
+	<p class="playerWonLabel" id="player2GamesWon">GAMES WON:</p>
+      </div>
+    </div>
+    <div id="display">
+      <button id="startGame">Start Game</button>      
+    </div>
+    
+    
     <div class="container">
       <div class="cell" id="c1"></div>
       <div class="cell" id="c2"></div>
@@ -25,4 +42,20 @@
   <p id="winnerParagraph"></p>
   <button class="closeWinner">Tancar</button>
 </dialog>
+<dialog id="enterPlayer1">
+  <form id="enterPlayer1Form">
+    <label for="player1">Enter player 1 name:</label>
+    <input name="player1" type="text" value=""/>
+    <button type="submit" id="okButtonPlayer1">OK</button>
+  </form>
+</dialog>
+<dialog id="enterPlayer2">
+  <form id="enterPlayer2Form">
+    <label for="player1">Enter player 1 name:</label>
+    <input name="player2" type="text" value=""/>
+    <button type="submit" id="okButtonPlayer2">OK</button>
+  </form>
+</dialog>
+
+
 

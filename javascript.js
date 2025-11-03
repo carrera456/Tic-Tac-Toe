@@ -7,6 +7,7 @@ const gameboard = (function (){
 	if (game[position] == undefined)
 	    {
 		game[position] = player.mark;
+		gameboard.advanceTurn(player1,player2);
 	    }
 	else{
 	    return console.log("no es pot marcar, ja està ocupat");
@@ -112,7 +113,7 @@ const gameboard = (function (){
     }
   
     const resetGame = function (){
-	game = new Array(9);
+	this.game = new Array(9);
     }
     const advanceTurn = function(player1,player2){
 	if (this.playerTurn === undefined)
@@ -167,50 +168,73 @@ const displayGame = (function(){
 	    const winnerParagraph = document.getElementById("winnerParagraph");
 	    winnerDialog.showModal();
 	    winnerParagraph.textContent = phrase;
-	    winnerDialogCloseButton.addEventListener("click", () => winnerDialog.close());
+	    winnerDialogCloseButton.addEventListener("click", () => {
+		winnerDialog.close();
+		gameboard.resetGame();
+		updateBoard();
+	    });
 	}
-    const container = document.querySelector(".container");
-    container.addEventListener("click", (event) => {
-	switch (event.target.id){
-	case 'c1' :
-	    gameboard.markPosition(gameboard.playerTurn,0);
-	    break;
+    const startGame = function(){
+	const startGameButton = document.getElementById("startGame");
+	startGame.addEventListener("click",(event) =>{
+	    const display = document.getElementById("display");
+	    display.remove();
+	    const dialog1 = document.getElementById("enterPlayer1");
+	    dialog1.showModal();
+	    const dialog1Button = document.getElementById("okButtonPlayer1");
+	    dialog1Button.addEventListener("click", (event) =>{
+		event.preventDefault();
+		//creem variable form amb tota la infor del formulari
+		var form = new FormData(document.getElementById("enterPlayer1Form"));
+		//creem formElement per poder llançar la validació manualment de HTML
+		var formElement = document.querySelector("enterPlayer1Form");
+		var valid = formElement.reportValidity();
+		if (valid == true)
+		    {
+			dialog1.close();
+			const document.player1 = createPlayer(form.get("player1"),'X');
+			formElement.reset();
+		    }
+	    })
+	})
+	const container = document.querySelector(".container");
+	container.addEventListener("click", (event) => {
+	    switch (event.target.id){
+	    case 'c1' :
+		gameboard.markPosition(gameboard.playerTurn,0);
+		break;
     
-	case 'c2' :
-	    gameboard.markPosition(gameboard.playerTurn,1);
-	    break;
-	case 'c3' :
-	    gameboard.markPosition(gameboard.playerTurn,2);
-	    break;
-	case 'c4' :
-	    gameboard.markPosition(gameboard.playerTurn,3);
-	    break;
-	case 'c5' :
-	    gameboard.markPosition(gameboard.playerTurn,4);
-	    break;
-	case 'c6' :
-	    gameboard.markPosition(gameboard.playerTurn,5);
-	    break;
-	case 'c7' :
-	    gameboard.markPosition(gameboard.playerTurn,6);
-	    break;
-	case 'c8' :
-	    gameboard.markPosition(gameboard.playerTurn,7);
-	    break;
-	case 'c9' :
-	    gameboard.markPosition(gameboard.playerTurn,8);
-	    break;
-	}
-	gameboard.advanceTurn(player1,player2);
-	updateBoard();;
-      
-	gameboard.checkBoard(player1,player2);
-      
-    
-    }
-    )
+	    case 'c2' :
+		gameboard.markPosition(gameboard.playerTurn,1);
+		break;
+	    case 'c3' :
+		gameboard.markPosition(gameboard.playerTurn,2);
+		break;
+	    case 'c4' :
+		gameboard.markPosition(gameboard.playerTurn,3);
+		break;
+	    case 'c5' :
+		gameboard.markPosition(gameboard.playerTurn,4);
+		break;
+	    case 'c6' :
+		gameboard.markPosition(gameboard.playerTurn,5);
+		break;
+	    case 'c7' :
+		gameboard.markPosition(gameboard.playerTurn,6);
+		break;
+	    case 'c8' :
+		gameboard.markPosition(gameboard.playerTurn,7);
+		break;
+	    case 'c9' :
+		gameboard.markPosition(gameboard.playerTurn,8);
+		break;
+	    }
 
-    return {cellPosition, updateBoard, displayWinner}
+	    updateBoard();
+      	    gameboard.checkBoard(player1,player2);
+    }
+    )}
+    return {cellPosition, updateBoard, displayWinner, startGame}
 })();
 gameboard.advanceTurn(player1,player2);
 
