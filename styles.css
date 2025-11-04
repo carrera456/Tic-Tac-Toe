@@ -113,8 +113,10 @@ button {
     
 }
 
-.display{
+#display{
     text-align: center;
+    font-size: 1.7em;
+    font-weight: bold;
 }
 
 #startGame{
@@ -128,3 +130,4 @@ button {
 #startGame:hover{
     background-color: lightgreen
 }
+
